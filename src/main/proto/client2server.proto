@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package client2server;
+
+service Client2Server{
+    rpc ServerCall(CreateCharacterRequest) returns (CreateCharacterResponse);
+    rpc LearnAbility(LearnAbilityRequest) returns (LearnAbilityResponse);
+    rpc StrengthVerbessern(StrengthVerbessernRequest) returns (StrengthVerbessernResponse);
+
+}
+enum ZombieApocalypseAbility {
+  IMMUNE_TO_BITES = 0;
+  FAST_RUNNER = 1;
+  IMPERSONATE_ZOMBIES = 2;
+  AWESOME_ZOMBIE_DANCE_MOVES = 3;
+}
+message CreateCharacterRequest{
+  string name = 1;
+  repeated ZombieApocalypseAbility abilities = 2;
+  int32 strength = 3;
+}
+
+message CreateCharacterResponse{
+  int32 pointsTotal = 1;
+  int32 probabilityToSurviveOneYear = 2;
+  int32 probabilityToSurviveTwoYears = 3;
+  string evaluation = 4;
+}
+
+
+message LearnAbilityRequest{
+    int32 strength = 1;
+    repeated ZombieApocalypseAbility currentAbilities = 2;
+   ZombieApocalypseAbility newAbility= 3;
+}
+
+message LearnAbilityResponse{
+  int32 pointsTotal = 1;
+  int32 probabilityToSurviveOneYear = 2;
+  int32 probabilityToSurviveTwoYears = 3;
+  repeated ZombieApocalypseAbility ability= 4;
+  bool newAbilityLearned=5;
+}
+
+
+message StrengthVerbessernRequest{
+  int32 currentStrength =1;
+  repeated ZombieApocalypseAbility currentAbilities = 2;
+}
+
+message StrengthVerbessernResponse{
+  int32 pointsTotal = 1;
+  int32 probabilityToSurviveOneYear = 2;
+  int32 probabilityToSurviveTwoYears = 3;
+  int32 newStrength = 4;
+  repeated string recommendation = 5;
+}
